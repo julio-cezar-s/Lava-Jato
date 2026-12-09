@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.supabase.co; img-src 'self' data: https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Lava-Jato em Costa Marques–RO | Lavagem de veículos</title>
-<meta name="description" content="Lava-Jato em Costa Marques–RO: lavagem de carros e veículos na Avenida Mamoré, com agendamento. Veja os serviços e valores e peça pelo WhatsApp.">
+<title>Estética em Cacoal–RO | Lavagem de veículos</title>
+<meta name="description" content="Estética em Cacoal–RO: lavagem de carros e veículos na Avenida Mamoré, com agendamento. Veja os serviços e valores e peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lava-Jato">
+<meta name="apple-mobile-web-app-title" content="Estética">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
@@ -82,7 +82,7 @@ footer small{color:#fff;opacity:.75}
 const SUPABASE_URL = "https://segtkrmpfgrzqzqjwozk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_GMMsqHbwOW97X44n1rjtvw__EZ8B3Ff";
 const WHATSAPP = "5569992736701"; // 55 + DDD + número do dono
-const NOME = "Lava-Jato";
+const NOME = "Estética";
 const CIDADE = "Cacoal–RO";
 const ENDERECO = "";   // opcional: Rua, número, bairro (aparece no rodapé com link para o mapa)
 const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instagram.com/seulavajato
@@ -91,7 +91,7 @@ const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instag
 
 <div id="aviso" class="aviso oculto" role="alert"></div>
 <div id="recado" class="aviso oculto" role="status"></div>
-<header id="topo" data-secao="inicio"><h1 id="titulo">Lava-Jato</h1><p>Escolha o serviço, o horário e a gente confirma pelo WhatsApp.</p><p>Atendemos na Avenida Mamoré, em <span style="white-space:nowrap">Costa Marques–RO</span>.</p></header>
+<header id="topo" data-secao="inicio"><h1 id="titulo">Estética</h1><p>Escolha o serviço, o horário e a gente confirma pelo WhatsApp.</p><p>Atendemos na Avenida Mamoré, em <span style="white-space:nowrap">Cacoal–RO</span>.</p></header>
 <nav id="menu" aria-label="Navegação principal"><div class="mi"><a href="#topo" data-alvo="topo">Início</a><a href="#sec-servicos" data-alvo="sec-servicos">Serviços</a><a href="#sec-aval" data-alvo="sec-aval">Avaliações</a><a href="#sec-pedido" data-alvo="sec-pedido">Pedir lavagem</a><a href="#sec-acomp" data-alvo="sec-acomp">Acompanhar pedido</a><a href="#sec-contato" data-alvo="sec-contato">Contato</a></div></nav>
 <main>
 <!-- CLIENTE -->
@@ -387,7 +387,7 @@ function formAval(){
   <label for="an">Nota</label><select id="an"><option value="5">5 ★ Excelente</option><option value="4">4 ★ Muito bom</option><option value="3">3 ★ Bom</option><option value="2">2 ★ Ruim</option><option value="1">1 ★ Muito ruim</option></select>
   <label for="acm">Comentário (opcional)</label><textarea id="acm" rows="3" maxlength="500"></textarea>
   <label>Fotos (até 3)</label><label><span class="btnlike">+ Adicionar fotos</span><input id="afo" type="file" accept="image/*" multiple class="oculto"></label> <small id="afn"></small>
-  <p><small>Seu primeiro nome, a nota, o comentário e as fotos aparecem no site depois que o lava-jato aprovar. Evite fotos com pessoas ou com a placa visível.</small></p>
+  <p><small>Seu primeiro nome, a nota, o comentário e as fotos aparecem no site depois que a estética aprovar. Evite fotos com pessoas ou com a placa visível.</small></p>
   <button class="full" id="aenviar">Enviar avaliação</button><div id="aresp"></div>`;
 }
 async function fotoParaTexto(file){
@@ -411,7 +411,7 @@ $('#avform').addEventListener('click',async e=>{
     for(const f of [...$('#afo').files].slice(0,3)) fotos.push(await fotoParaTexto(f));
     const {error}=await db.rpc('enviar_avaliacao',{p_telefone:$('#at').value.trim(),p_codigo:$('#ac').value.trim(),p_nota:Number($('#an').value),p_comentario:$('#acm').value.trim(),p_fotos:fotos});
     if(error) throw error;
-    $('#avform').innerHTML='<div class="msg">Obrigado pela avaliação! Ela aparece no site depois que o lava-jato aprovar.</div>';
+    $('#avform').innerHTML='<div class="msg">Obrigado pela avaliação! Ela aparece no site depois que a estética aprovar.</div>';
   }catch(err){
     const m=String((err&&err.message)||'');btn.disabled=false;
     $('#aresp').innerHTML='<div class="msg erro">'+(m.includes('ja_avaliado')?'Este pedido já foi avaliado.':m.includes('pedido_nao_concluido')?'Você poderá avaliar quando o serviço estiver pronto.':m.includes('muitas_tentativas')?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':'Não foi possível enviar a avaliação. Confira os dados e tente de novo.')+'</div>';
