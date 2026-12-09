@@ -346,7 +346,9 @@ async function carregarCliente(){
   const adm=()=>location.hash==='#admin';
   function fechar(){lista.classList.add('oculto');btn.setAttribute('aria-expanded','false');}
   function aplicar(){
-    Object.keys(telas).forEach(k=>telas[k].classList.toggle('fora',k!==atual));
+    Object.keys(telas).forEach(k=>{if(k!=='contato') telas[k].classList.toggle('fora',k!==atual);});
+    // O rodapé permanece visível ao final das telas públicas; só some no painel admin.
+    $('#rodape').classList.toggle('fora',adm());
     main.classList.toggle('fora',atual==='contato'&&!adm());
     links.forEach(l=>l.dataset.v===atual?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
     tit.textContent=nomes[atual];
