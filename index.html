@@ -78,17 +78,40 @@ button.sec{background:#fff;border:1.5px solid var(--linha);font-weight:600;paddi
 .btnlike{display:inline-block;background:#fff;border:1.5px solid var(--linha);border-radius:6px;padding:.5rem .8rem;font-weight:600;cursor:pointer}
 small{color:#5a6a80}
 .oculto{display:none}
-footer{background:var(--agua);color:#fff;padding:2rem 1.25rem 1.5rem}
-.rp{max-width:640px;margin:0 auto;display:grid;gap:1.4rem}
-footer h2,footer h3{margin:0 0 .4rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sol)}
-footer p{margin:.3rem 0 0;opacity:.85}
-footer a{color:#fff}
-footer .lk{background:none;border:0;padding:.2rem 0;color:#fff;font:inherit;font-weight:400;text-decoration:underline;cursor:pointer;display:block;text-align:left}
-footer small{color:#fff;opacity:.75}
-.rpfim{max-width:640px;margin:1.5rem auto 0;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem}
+footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#091a2c 0%,#102d49 52%,#173d60 100%);color:#fff;padding:3.2rem 1.25rem 1.4rem;border-top:4px solid var(--sol)}
+footer:before,footer:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+footer:before{width:330px;height:330px;right:-130px;top:-190px;background:radial-gradient(circle,rgba(201,161,74,.16),transparent 68%)}
+footer:after{width:280px;height:280px;left:-170px;bottom:-190px;background:radial-gradient(circle,rgba(75,145,198,.18),transparent 70%)}
+.rp-shell{position:relative;max-width:1040px;margin:0 auto}
+.rp-head{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.15)}
+.rp-brand{display:flex;align-items:center;gap:.9rem;min-width:0}
+.rp-symbol{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid rgba(201,161,74,.55);border-radius:16px;background:rgba(255,255,255,.06);color:var(--sol)}
+.rp-symbol svg{width:30px;height:30px}
+#rpnome{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+footer .rp-brand p{margin:.2rem 0 0;max-width:34ch;color:#d3deea;font-size:.9rem;opacity:1}
+.rp-callout{display:flex;align-items:center;gap:1rem}
+.rp-callout>span{color:#d3deea;font-size:.9rem}
+.rp-callout a{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.7rem 1rem;border-radius:9px;background:var(--sol);color:#142337;text-decoration:none;font-size:.9rem;font-weight:800;box-shadow:0 5px 18px rgba(0,0,0,.18);transition:transform .2s,background .2s}
+.rp-callout a:hover{transform:translateY(-2px);background:#dfbd70}
+.rp-callout a:focus-visible,footer a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rp-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:2rem;padding:2rem 0}
+.rp-block{min-width:0}
+footer h2,footer h3{margin:0 0 .8rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--sol)}
+footer p{margin:.3rem 0 0;opacity:.9}
+footer a{color:#fff;text-underline-offset:3px}
+#rpcontato{display:grid;gap:.35rem;color:#d3deea;font-size:.92rem;overflow-wrap:anywhere}
+#rpcontato a{display:inline-block;padding:.15rem 0;color:#fff;font-weight:600}
+#rpfunc{color:#d3deea;font-size:.92rem;line-height:1.7}
+.rp-promise{padding-left:1.4rem;border-left:1px solid rgba(255,255,255,.16)}
+.rp-kicker{color:#d8c18e;font-size:.68rem;font-weight:800;letter-spacing:.16em}
+.rp-promise p{max-width:24ch;margin:.55rem 0 0;font-size:1.1rem;font-weight:600;line-height:1.45}
+.rpfim{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.15)}
+footer small{color:#d3deea;opacity:.85;line-height:1.6}
+.rp-credit{color:#d8c18e;font-size:.78rem;font-weight:600}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-#rpcontato a{display:inline-block;padding:.65rem 0}
-@media(min-width:560px){.rp{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.rp-grid{grid-template-columns:1fr 1fr;gap:1.5rem}.rp-promise{grid-column:1/-1;padding:1rem 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.16)}}
+@media(max-width:520px){footer{padding:2.5rem 1.1rem 1.2rem}.rp-head{align-items:flex-start;flex-direction:column;gap:1.2rem}.rp-callout{width:100%;align-items:flex-start;flex-direction:column;gap:.65rem}.rp-callout a{width:100%}.rp-grid{grid-template-columns:1fr;gap:1.25rem;padding:1.5rem 0}.rp-promise{grid-column:auto}.rpfim{align-items:flex-start;flex-direction:column;gap:.35rem}.rp-symbol{width:46px;height:46px;flex-basis:46px}}
+@media(prefers-reduced-motion:reduce){.rp-callout a{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -205,12 +228,24 @@ const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instag
 <div id="toastped" class="toast oculto" role="alert"></div>
 
 <footer id="rodape" data-secao="contato">
-  <div class="rp" id="sec-contato">
-    <div><b id="rpnome"></b><p id="rpcid"></p></div>
-    <div><h2>Contato</h2><div id="rpcontato"></div></div>
-    <div><h3>Funcionamento</h3><div id="rpfunc">Atendimento com agendamento.</div></div>
+  <div class="rp-shell">
+    <div class="rp-head">
+      <div class="rp-brand">
+        <span class="rp-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4C18 13 10 21 10 29a14 14 0 0 0 28 0C38 21 30 13 24 4Z" stroke="currentColor" stroke-width="2.5"/><path d="M17 29c0 4 3 7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+        <div><b id="rpnome"></b><p id="rpcid"></p></div>
+      </div>
+      <div class="rp-callout">
+        <span>Seu veículo merece esse cuidado.</span>
+        <a id="rpcta" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="rp-grid" id="sec-contato">
+      <section class="rp-block"><h2>Fale com a gente</h2><div id="rpcontato"></div></section>
+      <section class="rp-block"><h3>Horários de atendimento</h3><div id="rpfunc">Atendimento com agendamento.</div></section>
+      <section class="rp-block rp-promise"><span class="rp-kicker">ESTÉTICA AUTOMOTIVA</span><p>Praticidade para agendar. Cuidado em cada detalhe.</p></section>
+    </div>
+    <div class="rpfim"><small id="rpcopy"></small><span class="rp-credit">Cuidado que faz a diferença.</span></div>
   </div>
-  <p class="rpfim"><small id="rpcopy"></small></p>
 </footer>
 
 <script>
@@ -364,6 +399,7 @@ function fmtTel(d){const n=soDig(d).replace(/^55/,'');return n.length===11?`(${n
 function numPedido(){return (CONTATOS.find(x=>x.o_whatsapp)||{}).o_telefone||normTel(WHATSAPP)||soDig(WHATSAPP);}
 function rodape(){
   $('#rpnome').textContent=NOME;
+  $('#rpcta').href='https://wa.me/'+numPedido();
   $('#rpcid').textContent='Lavagem de veículos em '+CIDADE+' e região.';
   const lista=CONTATOS.length?CONTATOS:[{o_rotulo:'WhatsApp',o_telefone:normTel(WHATSAPP)||soDig(WHATSAPP),o_whatsapp:true}];
   let c=lista.map(x=>{
