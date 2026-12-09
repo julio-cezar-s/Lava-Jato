@@ -37,13 +37,26 @@ h2,#avform h3{font-size:1.25rem;margin:2rem 0 .75rem}
 .sv .preco{font-size:1.1rem}
 .sv small{display:block;margin-top:.15rem}
 #menu{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linha);box-shadow:0 2px 8px rgba(11,58,74,.08)}
-#menu .mi{max-width:640px;margin:0 auto;display:flex;padding:0 .5rem;overflow-x:auto;scrollbar-width:none}
-#menu .mi::-webkit-scrollbar{display:none}
-#menu a{flex:0 0 auto;display:flex;align-items:center;min-height:48px;padding:0 .85rem;color:var(--tinta);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
-#menu a:hover{background:var(--espuma);color:var(--agua)}
-#menu a[aria-current="true"]{color:var(--agua);font-weight:800;border-bottom-color:var(--sol)}
-#menu a:focus-visible{outline:3px solid var(--sol);outline-offset:-3px}
-#topo,[id^="sec-"]{scroll-margin-top:4.2rem}
+#menu .mi{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:.75rem;padding:.4rem 1.25rem}
+#mbtn{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;background:var(--agua);color:#fff;border-radius:8px}
+#mbtn .bar{display:block;width:18px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+#mtit{font-weight:800;color:var(--agua)}
+#mlista{max-width:640px;margin:0 auto;padding:0 1.25rem .75rem;display:grid;gap:.25rem}
+#mlista.oculto{display:none}
+#mlista a{display:flex;align-items:center;min-height:48px;padding:0 .9rem;border-radius:8px;color:var(--tinta);font-weight:600;text-decoration:none}
+#mlista a:hover{background:var(--espuma);color:var(--agua)}
+#mlista a[aria-current="true"]{background:var(--espuma);color:var(--agua);font-weight:800;box-shadow:inset 4px 0 0 var(--sol)}
+#mlista a:focus-visible{outline:3px solid var(--sol);outline-offset:-3px}
+.fora{display:none!important}
+.cartoes{display:grid;gap:.75rem}
+.cartao{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;text-align:left;width:100%;padding:1rem;background:#fff;border:1.5px solid var(--linha);border-radius:12px;box-shadow:0 2px 8px rgba(11,58,74,.06);color:var(--tinta);font-weight:600}
+.cartao:hover{border-color:var(--agua)}
+.cartao .ci{grid-row:1/3;font-size:1.8rem;line-height:1}
+.cartao b{font-weight:800;font-size:1.05rem}
+.cartao small{display:block;font-weight:400}
+.cartao.dest{background:var(--sol);border-color:var(--sol)}
+.cartao.dest small{color:var(--tinta)}
+@media(min-width:560px){.cartoes{grid-template-columns:1fr 1fr}.cartao.dest{grid-column:1/-1}}
 label{display:block;font-size:.9rem;font-weight:600;margin:.9rem 0 .25rem}
 input,select,textarea{width:100%;font:inherit;padding:.7rem;border:1.5px solid var(--linha);border-radius:6px;background:#fff}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
@@ -92,10 +105,20 @@ const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instag
 <div id="aviso" class="aviso oculto" role="alert"></div>
 <div id="recado" class="aviso oculto" role="status"></div>
 <header id="topo" data-secao="inicio"><h1 id="titulo">Estética</h1><p>Escolha o serviço, o horário e a gente confirma pelo WhatsApp.</p><p>Atendemos em <span style="white-space:nowrap">Cacoal–RO</span>.</p></header>
-<nav id="menu" aria-label="Navegação principal"><div class="mi"><a href="#topo" data-alvo="topo">Início</a><a href="#sec-servicos" data-alvo="sec-servicos">Serviços</a><a href="#sec-aval" data-alvo="sec-aval">Avaliações</a><a href="#sec-pedido" data-alvo="sec-pedido">Pedir lavagem</a><a href="#sec-acomp" data-alvo="sec-acomp">Acompanhar pedido</a><a href="#sec-contato" data-alvo="sec-contato">Contato</a></div></nav>
+<nav id="menu" aria-label="Navegação principal"><div class="mi"><button type="button" id="mbtn" aria-expanded="false" aria-controls="mlista"><span class="bar" aria-hidden="true"></span><span>Menu</span></button><span id="mtit" aria-live="polite">Início</span></div><div id="mlista" class="oculto"><a href="#topo" data-v="inicio">Início</a><a href="#sec-pedido" data-v="pedido">Fazer um pedido</a><a href="#sec-servicos" data-v="servicos">Serviços e valores</a><a href="#sec-aval" data-v="aval">Avaliações</a><a href="#sec-acomp" data-v="acomp">Acompanhar pedido</a><a href="#sec-contato" data-v="contato">Contato</a></div></nav>
 <main>
 <!-- CLIENTE -->
 <section id="cliente">
+  <section id="home" aria-labelledby="sec-home">
+  <h2 id="sec-home">O que você quer fazer?</h2>
+  <div class="cartoes">
+    <button type="button" class="cartao dest" data-ir="pedido"><span class="ci" aria-hidden="true">🧽</span><b>Fazer um pedido</b><small>Escolha o serviço, o dia e o horário</small></button>
+    <button type="button" class="cartao" data-ir="servicos"><span class="ci" aria-hidden="true">📋</span><b>Serviços e valores</b><small>Veja o que oferecemos e os preços</small></button>
+    <button type="button" class="cartao" data-ir="acomp"><span class="ci" aria-hidden="true">🔎</span><b>Acompanhar pedido</b><small>Consulte a situação do seu pedido</small></button>
+    <button type="button" class="cartao" data-ir="aval"><span class="ci" aria-hidden="true">⭐</span><b>Avaliações</b><small>Veja o que os clientes dizem</small></button>
+    <button type="button" class="cartao" data-ir="contato"><span class="ci" aria-hidden="true">💬</span><b>Contato</b><small>Fale com a gente</small></button>
+  </div>
+  </section>
   <section data-secao="inicio" aria-labelledby="sec-pedido">
   <h2 id="sec-pedido">Pedir lavagem</h2>
   <div id="repetir" class="card oculto"></div>
@@ -229,40 +252,35 @@ async function carregarCliente(){
   srvDesc();
   repetirCard();
 }
-/* ---------- MENU DE NAVEGAÇÃO (topo) — não altera location.hash, que o site usa para #admin ---------- */
+/* ---------- MENU E TELAS (uma seção por vez) — não altera location.hash, que o site usa para #admin ---------- */
 (function(){
-  const menu=$('#menu'),links=[...menu.querySelectorAll('a')];
-  const reduz=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const alvo=a=>a.dataset.alvo==='topo'?null:document.getElementById(a.dataset.alvo);
-  let atual=null,travado=false,fixo=null,tFim=0,tMax=0,ocupado=false;
-  function marcar(a){
-    links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
-    const mi=a.parentElement;mi.scrollTo({left:Math.max(0,a.offsetLeft-(mi.clientWidth-a.offsetWidth)/2),behavior:reduz()?'auto':'smooth'});
+  const menu=$('#menu'),btn=$('#mbtn'),lista=$('#mlista'),tit=$('#mtit'),main=document.querySelector('main');
+  const links=[...lista.querySelectorAll('a')];
+  const nomes={inicio:'Início',pedido:'Fazer um pedido',servicos:'Serviços e valores',aval:'Avaliações',acomp:'Acompanhar pedido',contato:'Contato'};
+  const telas={inicio:$('#home'),pedido:$('#sec-pedido').parentElement,servicos:$('#sec-servicos').parentElement,aval:$('#sec-aval').parentElement,acomp:$('#sec-acomp').parentElement,contato:$('#rodape')};
+  let atual='inicio';
+  const adm=()=>location.hash==='#admin';
+  function fechar(){lista.classList.add('oculto');btn.setAttribute('aria-expanded','false');}
+  function aplicar(){
+    Object.keys(telas).forEach(k=>telas[k].classList.toggle('fora',k!==atual));
+    main.classList.toggle('fora',atual==='contato'&&!adm());
+    links.forEach(l=>l.dataset.v===atual?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
+    tit.textContent=nomes[atual];
   }
-  function ativo(){
-    if(menu.classList.contains('oculto')) return;
-    const lim=menu.offsetHeight+24;let a=links[0],topo=-Infinity;
-    for(const l of links){const el=alvo(l);if(!el) continue;const t=el.getBoundingClientRect().top;if(t<=lim&&t>topo){topo=t;a=l;}}
-    if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4) a=links[links.length-1];
-    if(a!==atual){atual=a;marcar(a);}
+  function ir(v,hist){
+    if(!telas[v]) v='inicio';
+    atual=v;aplicar();fechar();
+    if(hist!==false) try{history.pushState({v:v},'');}catch(e){}
+    scrollTo({top:0,behavior:'auto'});
   }
-  function soltar(){clearTimeout(tFim);clearTimeout(tMax);travado=false;fixo={a:atual,y:scrollY};}
-  addEventListener('scroll',()=>{
-    if(travado){clearTimeout(tFim);tFim=setTimeout(soltar,150);return;}
-    if(fixo&&Math.abs(scrollY-fixo.y)<=2) return;
-    fixo=null;
-    if(ocupado) return;ocupado=true;requestAnimationFrame(()=>{ocupado=false;ativo();});
-  },{passive:true});
-  addEventListener('resize',ativo);
-  menu.addEventListener('click',e=>{
-    const a=e.target.closest('a');if(!a) return;
-    e.preventDefault();
-    const el=alvo(a),b=reduz()?'auto':'smooth';
-    atual=a;marcar(a);travado=true;fixo=null;
-    clearTimeout(tFim);clearTimeout(tMax);tFim=setTimeout(soltar,150);tMax=setTimeout(soltar,1500);
-    if(el) el.scrollIntoView({behavior:b,block:'start'}); else scrollTo({top:0,behavior:b});
-  });
-  const vis=()=>{menu.classList.toggle('oculto',location.hash==='#admin');ativo();};
+  window.irPara=ir;
+  btn.addEventListener('click',()=>{const abrir=lista.classList.contains('oculto');lista.classList.toggle('oculto',!abrir);btn.setAttribute('aria-expanded',String(abrir));});
+  lista.addEventListener('click',e=>{const a=e.target.closest('a');if(!a) return;e.preventDefault();ir(a.dataset.v);});
+  $('#home').addEventListener('click',e=>{const c=e.target.closest('[data-ir]');if(c) ir(c.dataset.ir);});
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)) fechar();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!lista.classList.contains('oculto')){fechar();btn.focus();}});
+  addEventListener('popstate',e=>{if(adm()) return;ir(e.state&&e.state.v?e.state.v:'inicio',false);});
+  const vis=()=>{menu.classList.toggle('oculto',adm());fechar();aplicar();};
   addEventListener('hashchange',vis);vis();
 })();
 function srvDesc(){const s=servicos.find(x=>x.id==$('#srv').value);$('#srvdesc').textContent=s&&s.descricao?s.descricao:'';}
@@ -303,6 +321,7 @@ $('#repetir').addEventListener('click',e=>{
   $('#srv').dispatchEvent(new Event('change'));
   formT0=formT0||Date.now();
   $('#resp').innerHTML=tem?'':'<div class="msg erro">O serviço do seu último pedido não está mais disponível. Escolha outro.</div>';
+  if(window.irPara) irPara('pedido',false);
   $('#sec-pedido').scrollIntoView({behavior:'smooth'});
   setTimeout(()=>$('#dia').focus(),400);
 });
