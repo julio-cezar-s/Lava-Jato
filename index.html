@@ -363,7 +363,7 @@ async function carregarCliente(){
   window.irPara=ir;
   $('#mvolta').addEventListener('click',()=>ir('inicio'));
   btn.addEventListener('click',()=>{const abrir=lista.classList.contains('oculto');lista.classList.toggle('oculto',!abrir);btn.setAttribute('aria-expanded',String(abrir));});
-  lista.addEventListener('click',e=>{const a=e.target.closest('a');if(!a) return;e.preventDefault();ir(a.dataset.v);});
+  lista.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!a.dataset.v) return;e.preventDefault();ir(a.dataset.v);});
   $('#home').addEventListener('click',e=>{const c=e.target.closest('[data-ir]');if(c) ir(c.dataset.ir);});
   document.addEventListener('click',e=>{if(!menu.contains(e.target)) fechar();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!lista.classList.contains('oculto')){fechar();btn.focus();}});
