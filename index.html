@@ -12,7 +12,8 @@
 <!-- preconnect do Supabase: manter igual ao host de SUPABASE_URL -->
 <link rel="preconnect" href="https://segtkrmpfgrzqzqjwozk.supabase.co" crossorigin>
 <link rel="manifest" id="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b3a4a">
+<meta name="theme-color" content="#0f2740">
+<script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}var d=t?t==="escuro":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.ativo=d?"escuro":"claro";})();</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,10 +22,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--agua:#0b3a4a;--espuma:#f3f8f9;--sol:#ffc21a;--tinta:#10252d;--linha:#cfdfe3;--ok:#1f8a4c;--erro:#b3261e}
+:root{--agua:#0f2740;--espuma:#f4f6fa;--sup:#fff;--sol:#c9a14a;--sobre-sol:#111c2b;--tinta:#111c2b;--suave:#5a6a80;--linha:#d8dfe9;--marca:#0f2740;--ok:#1f8a4c;--ok-bg:#e3f3ea;--erro:#b3261e;--erro-bg:#fbe7e5;--av-bg:#f7f0dd;--av-tx:#5a430c;--sombra:rgba(15,39,64,.08);color-scheme:light}
+:root[data-ativo="escuro"]{--agua:#1b3d6b;--espuma:#0b1624;--sup:#13233a;--sol:#d4ac55;--tinta:#e8edf5;--suave:#9fb0c6;--linha:#26384f;--marca:#d4ac55;--ok:#5cc890;--ok-bg:#12301f;--erro:#ff8f86;--erro-bg:#3a1714;--av-bg:#2e2611;--av-tx:#e6cf8f;--sombra:rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--espuma);color:var(--tinta);line-height:1.5}
-header{background:var(--agua);color:#fff;padding:2.5rem 1.25rem 2rem}
+header{background:var(--agua);color:#fff;padding:2.5rem 1.25rem 2rem;border-bottom:4px solid var(--sol)}
 header h1{margin:0;font-size:clamp(2rem,8vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
 header p{margin:.6rem 0 0;max-width:34ch;opacity:.85}
 main{max-width:640px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
@@ -36,31 +38,47 @@ h2,#avform h3{font-size:1.25rem;margin:2rem 0 .75rem}
 .sv-l{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600}
 .sv .preco{font-size:1.1rem}
 .sv small{display:block;margin-top:.15rem}
-#menu{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linha);box-shadow:0 2px 8px rgba(11,58,74,.08)}
-#menu .mi{max-width:640px;margin:0 auto;display:flex;padding:0 .5rem;overflow-x:auto;scrollbar-width:none}
-#menu .mi::-webkit-scrollbar{display:none}
-#menu a{flex:0 0 auto;display:flex;align-items:center;min-height:48px;padding:0 .85rem;color:var(--tinta);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
-#menu a:hover{background:var(--espuma);color:var(--agua)}
-#menu a[aria-current="true"]{color:var(--agua);font-weight:800;border-bottom-color:var(--sol)}
-#menu a:focus-visible{outline:3px solid var(--sol);outline-offset:-3px}
-#topo,[id^="sec-"]{scroll-margin-top:4.2rem}
+#menu{position:sticky;top:0;z-index:20;background:var(--sup);border-bottom:1px solid var(--linha);box-shadow:0 2px 8px var(--sombra)}
+#menu .mi{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:.6rem;padding:.4rem 1rem}
+#mvolta{display:flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .9rem;background:var(--sup);color:var(--marca);border:1.5px solid var(--marca);border-radius:8px;font-weight:800;white-space:nowrap}
+#mvolta:hover{background:var(--espuma)}
+#mvolta.oculto{display:none}
+#mbtn{margin-left:auto;display:flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;background:var(--agua);color:#fff;border-radius:8px}
+#mbtn .bar{display:block;width:18px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+#mtit{font-weight:800;color:var(--marca);font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mlista{max-width:640px;margin:0 auto;padding:0 1.25rem .75rem;display:grid;gap:.25rem}
+#mlista.oculto{display:none}
+#mlista a{display:flex;align-items:center;min-height:48px;padding:0 .9rem;border-radius:8px;color:var(--tinta);font-weight:600;text-decoration:none}
+#mlista a:hover{background:var(--espuma);color:var(--marca)}
+#mlista a[aria-current="true"]{background:var(--espuma);color:var(--marca);font-weight:800;box-shadow:inset 4px 0 0 var(--sol)}
+#mlista a:focus-visible{outline:3px solid var(--sol);outline-offset:-3px}
+.fora{display:none!important}
+.cartoes{display:grid;gap:.75rem}
+.cartao{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;text-align:left;width:100%;padding:1rem;background:var(--sup);border:1.5px solid var(--linha);border-radius:12px;box-shadow:0 2px 8px var(--sombra);color:var(--tinta);font-weight:600}
+.cartao:hover{border-color:var(--marca);box-shadow:0 4px 14px var(--sombra)}
+.cartao .ci{grid-row:1/3;display:flex;line-height:0;color:var(--marca)}
+.cartao b{font-weight:800;font-size:1.05rem}
+.cartao small{display:block;font-weight:400}
+.cartao.dest{background:var(--sol);border-color:var(--sol)}
+.cartao.dest,.cartao.dest .ci,.cartao.dest small{color:var(--sobre-sol)}
+@media(min-width:560px){.cartoes{grid-template-columns:1fr 1fr}.cartao.dest{grid-column:1/-1}}
 label{display:block;font-size:.9rem;font-weight:600;margin:.9rem 0 .25rem}
-input,select,textarea{width:100%;font:inherit;padding:.7rem;border:1.5px solid var(--linha);border-radius:6px;background:#fff}
+input,select,textarea{width:100%;font:inherit;padding:.7rem;border:1.5px solid var(--linha);border-radius:6px;background:var(--sup);color:var(--tinta)}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sol);outline-offset:1px}
-button{font:inherit;font-weight:800;border:0;border-radius:6px;padding:.85rem 1.2rem;background:var(--sol);color:var(--tinta);cursor:pointer}
-button.sec{background:#fff;border:1.5px solid var(--linha);font-weight:600;padding:.5rem .8rem}
+button{font:inherit;font-weight:800;border:0;border-radius:6px;padding:.85rem 1.2rem;background:var(--sol);color:var(--sobre-sol);cursor:pointer}
+button.sec{background:var(--sup);color:var(--tinta);border:1.5px solid var(--linha);font-weight:600;padding:.5rem .8rem}
 .full{width:100%;margin-top:1.2rem}
-.msg{padding:.8rem;border-radius:6px;margin-top:1rem;background:#e3f3ea;color:var(--ok);font-weight:600}
-.msg.erro{background:#fbe7e5;color:var(--erro)}
-.vazio{color:#4d6870;padding:1rem 0}
-.card{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:.9rem;margin-bottom:.7rem}
+.msg{padding:.8rem;border-radius:6px;margin-top:1rem;background:var(--ok-bg);color:var(--ok);font-weight:600}
+.msg.erro{background:var(--erro-bg);color:var(--erro)}
+.vazio{color:var(--suave);padding:1rem 0}
+.card{background:var(--sup);border:1px solid var(--linha);border-radius:8px;padding:.9rem;margin-bottom:.7rem}
 .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px}
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.tabs button{flex:1 1 30%;padding:.7rem .2rem;font-size:.85rem;background:#fff;border:1.5px solid var(--linha);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}.tabs button{flex:1 1 30%;padding:.7rem .2rem;font-size:.85rem;background:var(--sup);color:var(--tinta);border:1.5px solid var(--linha);font-weight:600}
 .tabs button.on{background:var(--agua);color:#fff;border-color:var(--agua)}
 .chk{display:flex;align-items:center;gap:.4rem;font-weight:400;margin:0}.chk input{width:auto}
-.aviso{background:#fff3cd;color:#5c4400;padding:.8rem 1.25rem;font-weight:600}
-.btnlike{display:inline-block;background:#fff;border:1.5px solid var(--linha);border-radius:6px;padding:.5rem .8rem;font-weight:600;cursor:pointer}
-small{color:#4d6870}
+.aviso{background:var(--av-bg);color:var(--av-tx);padding:.8rem 1.25rem;font-weight:600}
+.btnlike{display:inline-block;background:var(--sup);color:var(--tinta);border:1.5px solid var(--linha);border-radius:6px;padding:.5rem .8rem;font-weight:600;cursor:pointer}
+small{color:var(--suave)}
 .oculto{display:none}
 footer{background:var(--agua);color:#fff;padding:2rem 1.25rem 1.5rem}
 .rp{max-width:640px;margin:0 auto;display:grid;gap:1.4rem}
@@ -69,6 +87,9 @@ footer p{margin:.3rem 0 0;opacity:.85}
 footer a{color:#fff}
 footer .lk{background:none;border:0;padding:.2rem 0;color:#fff;font:inherit;font-weight:400;text-decoration:underline;cursor:pointer;display:block;text-align:left}
 footer small{color:#fff;opacity:.75}
+.tbtn{display:block;width:100%;text-align:left;min-height:48px;padding:0 .9rem;background:none;border:0;border-radius:8px;color:var(--tinta);font-weight:600}
+.tbtn:hover{background:var(--espuma);color:var(--marca)}
+#sec-admin-tema{display:none}
 .rpfim{max-width:640px;margin:1.5rem auto 0;border-top:1px solid rgba(255,255,255,.2);padding-top:1rem}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 #rpcontato a{display:inline-block;padding:.65rem 0}
@@ -92,10 +113,20 @@ const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instag
 <div id="aviso" class="aviso oculto" role="alert"></div>
 <div id="recado" class="aviso oculto" role="status"></div>
 <header id="topo" data-secao="inicio"><h1 id="titulo">Estética</h1><p>Escolha o serviço, o horário e a gente confirma pelo WhatsApp.</p><p>Atendemos em <span style="white-space:nowrap">Cacoal–RO</span>.</p></header>
-<nav id="menu" aria-label="Navegação principal"><div class="mi"><a href="#topo" data-alvo="topo">Início</a><a href="#sec-servicos" data-alvo="sec-servicos">Serviços</a><a href="#sec-aval" data-alvo="sec-aval">Avaliações</a><a href="#sec-pedido" data-alvo="sec-pedido">Pedir lavagem</a><a href="#sec-acomp" data-alvo="sec-acomp">Acompanhar pedido</a><a href="#sec-contato" data-alvo="sec-contato">Contato</a></div></nav>
+<nav id="menu" aria-label="Navegação principal"><div class="mi"><button type="button" id="mvolta" class="oculto" aria-label="Voltar para a tela inicial"><span aria-hidden="true">←</span> Início</button><span id="mtit" aria-live="polite">Início</span><button type="button" id="mbtn" aria-expanded="false" aria-controls="mlista"><span class="bar" aria-hidden="true"></span><span>Menu</span></button></div><div id="mlista" class="oculto"><a href="#topo" data-v="inicio">Início</a><a href="#sec-pedido" data-v="pedido">Fazer um pedido</a><a href="#sec-servicos" data-v="servicos">Serviços e valores</a><a href="#sec-aval" data-v="aval">Avaliações</a><a href="#sec-acomp" data-v="acomp">Acompanhar pedido</a><a href="#sec-contato" data-v="contato">Contato</a><button type="button" class="tbtn" aria-label="Alternar entre modo claro e escuro"></button></div></nav>
 <main>
 <!-- CLIENTE -->
 <section id="cliente">
+  <section id="home" aria-labelledby="sec-home">
+  <h2 id="sec-home">O que você quer fazer?</h2>
+  <div class="cartoes">
+    <button type="button" class="cartao dest" data-ir="pedido"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M9 15l2 2 4-4"/></svg></span><b>Fazer um pedido</b><small>Escolha o serviço, o dia e o horário</small></button>
+    <button type="button" class="cartao" data-ir="servicos"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><b>Serviços e valores</b><small>Veja o que oferecemos e os preços</small></button>
+    <button type="button" class="cartao" data-ir="acomp"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><b>Acompanhar pedido</b><small>Consulte a situação do seu pedido</small></button>
+    <button type="button" class="cartao" data-ir="aval"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><b>Avaliações</b><small>Veja o que os clientes dizem</small></button>
+    <button type="button" class="cartao" data-ir="contato"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.2A8 8 0 1 1 21 12z"/></svg></span><b>Contato</b><small>Fale com a gente</small></button>
+  </div>
+  </section>
   <section data-secao="inicio" aria-labelledby="sec-pedido">
   <h2 id="sec-pedido">Pedir lavagem</h2>
   <div id="repetir" class="card oculto"></div>
@@ -149,7 +180,7 @@ const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instag
     <div id="sflista"></div>
   </div>
   <div id="painel" class="oculto">
-    <div class="row"><h2 style="margin:0">Painel</h2><button class="sec oculto" id="instalarbtn" style="flex:0 0 auto">Instalar app</button><button class="sec" id="alertabtn" style="flex:0 0 auto" aria-pressed="true">🔔 Alerta ligado</button><button class="sec" id="sair" style="flex:0 0 auto">Sair</button></div>
+    <div class="row"><h2 style="margin:0">Painel</h2><button class="sec oculto" id="instalarbtn" style="flex:0 0 auto">Instalar app</button><button class="sec" id="alertabtn" style="flex:0 0 auto" aria-pressed="true">Alerta ligado</button><button class="sec tbtn2 tbtn-adm" style="flex:0 0 auto" aria-label="Alternar entre modo claro e escuro"></button><button class="sec" id="sair" style="flex:0 0 auto">Sair</button></div>
     <div class="tabs"><button id="t0" class="on">Hoje</button><button id="t1">Pedidos</button><button id="t2">Serviços</button><button id="t3">Clientes</button><button id="t4">Financeiro</button><button id="t5">Negócio</button><button id="t6">Avaliações</button><button id="t7">Backup</button><button id="t8">Fichas</button></div>
     <div id="v0"></div>
     <div id="v1" class="oculto"><div id="np"></div>
@@ -229,40 +260,56 @@ async function carregarCliente(){
   srvDesc();
   repetirCard();
 }
-/* ---------- MENU DE NAVEGAÇÃO (topo) — não altera location.hash, que o site usa para #admin ---------- */
+/* ---------- TEMA CLARO/ESCURO ---------- */
 (function(){
-  const menu=$('#menu'),links=[...menu.querySelectorAll('a')];
-  const reduz=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const alvo=a=>a.dataset.alvo==='topo'?null:document.getElementById(a.dataset.alvo);
-  let atual=null,travado=false,fixo=null,tFim=0,tMax=0,ocupado=false;
-  function marcar(a){
-    links.forEach(l=>l===a?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
-    const mi=a.parentElement;mi.scrollTo({left:Math.max(0,a.offsetLeft-(mi.clientWidth-a.offsetWidth)/2),behavior:reduz()?'auto':'smooth'});
+  const raiz=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  const salvo=()=>{try{return localStorage.getItem('tema');}catch(e){return null;}};
+  const rotulo=()=>{const esc=raiz.dataset.ativo==='escuro';document.querySelectorAll('.tbtn,.tbtn-adm').forEach(b=>{b.textContent=esc?'Modo claro':'Modo escuro';});};
+  function aplicar(esc){
+    raiz.dataset.ativo=esc?'escuro':'claro';
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=esc?'#1b3d6b':'#0f2740';
+    rotulo();
   }
-  function ativo(){
-    if(menu.classList.contains('oculto')) return;
-    const lim=menu.offsetHeight+24;let a=links[0],topo=-Infinity;
-    for(const l of links){const el=alvo(l);if(!el) continue;const t=el.getBoundingClientRect().top;if(t<=lim&&t>topo){topo=t;a=l;}}
-    if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4) a=links[links.length-1];
-    if(a!==atual){atual=a;marcar(a);}
-  }
-  function soltar(){clearTimeout(tFim);clearTimeout(tMax);travado=false;fixo={a:atual,y:scrollY};}
-  addEventListener('scroll',()=>{
-    if(travado){clearTimeout(tFim);tFim=setTimeout(soltar,150);return;}
-    if(fixo&&Math.abs(scrollY-fixo.y)<=2) return;
-    fixo=null;
-    if(ocupado) return;ocupado=true;requestAnimationFrame(()=>{ocupado=false;ativo();});
-  },{passive:true});
-  addEventListener('resize',ativo);
-  menu.addEventListener('click',e=>{
-    const a=e.target.closest('a');if(!a) return;
-    e.preventDefault();
-    const el=alvo(a),b=reduz()?'auto':'smooth';
-    atual=a;marcar(a);travado=true;fixo=null;
-    clearTimeout(tFim);clearTimeout(tMax);tFim=setTimeout(soltar,150);tMax=setTimeout(soltar,1500);
-    if(el) el.scrollIntoView({behavior:b,block:'start'}); else scrollTo({top:0,behavior:b});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.tbtn,.tbtn-adm')) return;
+    const novo=raiz.dataset.ativo!=='escuro';
+    try{localStorage.setItem('tema',novo?'escuro':'claro');}catch(err){}
+    aplicar(novo);
   });
-  const vis=()=>{menu.classList.toggle('oculto',location.hash==='#admin');ativo();};
+  if(mq&&mq.addEventListener) mq.addEventListener('change',e=>{if(!salvo()) aplicar(e.matches);});
+  aplicar(raiz.dataset.ativo==='escuro');
+})();
+/* ---------- MENU E TELAS (uma seção por vez) — não altera location.hash, que o site usa para #admin ---------- */
+(function(){
+  const menu=$('#menu'),btn=$('#mbtn'),lista=$('#mlista'),tit=$('#mtit'),main=document.querySelector('main');
+  const links=[...lista.querySelectorAll('a')];
+  const nomes={inicio:'Início',pedido:'Fazer pedido',servicos:'Serviços',aval:'Avaliações',acomp:'Acompanhar',contato:'Contato'};
+  const telas={inicio:$('#home'),pedido:$('#sec-pedido').parentElement,servicos:$('#sec-servicos').parentElement,aval:$('#sec-aval').parentElement,acomp:$('#sec-acomp').parentElement,contato:$('#rodape')};
+  let atual='inicio';
+  const adm=()=>location.hash==='#admin';
+  function fechar(){lista.classList.add('oculto');btn.setAttribute('aria-expanded','false');}
+  function aplicar(){
+    Object.keys(telas).forEach(k=>telas[k].classList.toggle('fora',k!==atual));
+    main.classList.toggle('fora',atual==='contato'&&!adm());
+    links.forEach(l=>l.dataset.v===atual?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
+    tit.textContent=nomes[atual];
+    $('#mvolta').classList.toggle('oculto',atual==='inicio');
+  }
+  function ir(v,hist){
+    if(!telas[v]) v='inicio';
+    atual=v;aplicar();fechar();
+    if(hist!==false) try{history.pushState({v:v},'');}catch(e){}
+    scrollTo({top:0,behavior:'auto'});
+  }
+  window.irPara=ir;
+  $('#mvolta').addEventListener('click',()=>ir('inicio'));
+  btn.addEventListener('click',()=>{const abrir=lista.classList.contains('oculto');lista.classList.toggle('oculto',!abrir);btn.setAttribute('aria-expanded',String(abrir));});
+  lista.addEventListener('click',e=>{const a=e.target.closest('a');if(!a) return;e.preventDefault();ir(a.dataset.v);});
+  $('#home').addEventListener('click',e=>{const c=e.target.closest('[data-ir]');if(c) ir(c.dataset.ir);});
+  document.addEventListener('click',e=>{if(!menu.contains(e.target)) fechar();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!lista.classList.contains('oculto')){fechar();btn.focus();}});
+  addEventListener('popstate',e=>{if(adm()) return;ir(e.state&&e.state.v?e.state.v:'inicio',false);});
+  const vis=()=>{menu.classList.toggle('oculto',adm());fechar();aplicar();};
   addEventListener('hashchange',vis);vis();
 })();
 function srvDesc(){const s=servicos.find(x=>x.id==$('#srv').value);$('#srvdesc').textContent=s&&s.descricao?s.descricao:'';}
@@ -303,6 +350,7 @@ $('#repetir').addEventListener('click',e=>{
   $('#srv').dispatchEvent(new Event('change'));
   formT0=formT0||Date.now();
   $('#resp').innerHTML=tem?'':'<div class="msg erro">O serviço do seu último pedido não está mais disponível. Escolha outro.</div>';
+  if(window.irPara) irPara('pedido',false);
   $('#sec-pedido').scrollIntoView({behavior:'smooth'});
   setTimeout(()=>$('#dia').focus(),400);
 });
@@ -510,7 +558,7 @@ function fdBloco(p){
   const i=fdInfo(p),pct=Number(fdCfg.fidelidade_pct)||100;
   let t='';
   if(i&&p.status!=='cancelado'&&!p.resgate){
-    t+=i.disp>0?`<div class="msg" style="font-weight:600">⭐ Cliente fiel: ${i.pagas} lavagens pagas. Tem desconto de fidelidade disponível (${pct}%). <button class="fdap" style="margin-top:.4rem">Aplicar no pedido</button></div>`:`<small>Fidelidade: ${i.pagas%i.n} de ${i.n} lavagens para o próximo desconto.</small>`;
+    t+=i.disp>0?`<div class="msg" style="font-weight:600">Cliente fiel: ${i.pagas} lavagens pagas. Tem desconto de fidelidade disponível (${pct}%). <button class="fdap" style="margin-top:.4rem">Aplicar no pedido</button></div>`:`<small>Fidelidade: ${i.pagas%i.n} de ${i.n} lavagens para o próximo desconto.</small>`;
   }
   if(p.resgate) t+='<small>Desconto de fidelidade aplicado neste pedido.</small>';
   t+=`<div class="row" style="margin-top:.4rem"><input class="dval" type="number" min="0" step="0.01" placeholder="Desconto (R$)" value="${p.desconto>0?esc(p.desconto):''}" aria-label="Desconto em reais" style="max-width:150px"><button class="sec dap">Aplicar desconto</button>${p.desconto>0?'<button class="sec drm">Remover</button>':''}</div>`;
@@ -528,7 +576,7 @@ function avisarWpp(p,st){
 }
 function cartaoHoje(p,comData){
   const quando=new Date(p.data_hora).toLocaleString('pt-BR',comData?{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Porto_Velho'}:{hour:'2-digit',minute:'2-digit',timeZone:'America/Porto_Velho'});
-  return `<div class="card" data-id="${p.id}"><b>${esc(quando)}</b> · ${esc(p.nome)}${p.leva_traz?' · 🚗 leva e traz':''}<br>${esc(p.veiculo)} <small>· ${esc(p.servico_nome)} · ${brl(totalPed(p))}</small>
+  return `<div class="card" data-id="${p.id}"><b>${esc(quando)}</b> · ${esc(p.nome)}${p.leva_traz?' · leva e traz':''}<br>${esc(p.veiculo)} <small>· ${esc(p.servico_nome)} · ${brl(totalPed(p))}</small>
     <div class="row" style="margin-top:.5rem"><select class="st" aria-label="Situação">${STATUS.map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}</select><label class="chk"><input type="checkbox" class="pg" ${p.pago?'checked':''}> Pago</label><button class="${hojeNudge.has(p.id)?'':'sec '}wpp">Avisar cliente</button>${['entregue','cancelado'].includes(p.status)?'':'<button class="sec rem">Remarcar</button>'}<button class="sec vist">${vistRotulo(p)}</button>${selFunc(p)}<div class="rpanel oculto" style="flex:1 1 100%"></div><div class="vpanel oculto" style="flex:1 1 100%"></div></div></div>`;
 }
 async function telaHoje(){
@@ -545,7 +593,7 @@ async function telaHoje(){
   $('#v0').innerHTML=`<div class="row"><b style="flex:1 1 auto;text-transform:capitalize">${esc(dt)}</b><button class="sec" id="hatual" style="flex:0 0 auto">Atualizar</button><button id="hnovo" style="flex:0 0 auto">+ Novo pedido</button></div>
     <div class="row" style="margin:.8rem 0">${cont('Aguardando',n('novo'))}${cont('Lavando',n('lavando'))}${cont('Prontos',n('pronto'))}${cont('Entregues',n('entregue'))}</div>
     <div class="card"><small>Faturado hoje</small><div class="preco" style="font-size:1.6rem">${brl(tot)}</div><div class="row" style="margin-top:.4rem"><div><small>Recebido</small><br><b>${brl(rec)}</b></div><div><small>A receber</small><br><b${tot-rec>0?' style="color:var(--erro)"':''}>${brl(tot-rec)}</b></div></div></div>`+
-    (b.data.length?`<h2>⚠ De dias anteriores, ainda não entregues (${b.data.length})</h2>`+b.data.map(p=>cartaoHoje(p,true)).join(''):'')+
+    (b.data.length?`<h2>De dias anteriores, ainda não entregues (${b.data.length})</h2>`+b.data.map(p=>cartaoHoje(p,true)).join(''):'')+
     `<h2>Pedidos de hoje (${a.data.length})</h2>`+(a.data.length?a.data.map(p=>cartaoHoje(p,false)).join(''):'<p class="vazio">Nenhum pedido para hoje. Toque em + Novo pedido para registrar um cliente que chegou.</p>');
 }
 $('#v0').addEventListener('click',e=>{
@@ -572,7 +620,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalarEv=e;$('#i
 addEventListener('appinstalled',()=>{instalarEv=null;$('#instalarbtn').classList.add('oculto');});
 $('#instalarbtn').onclick=async()=>{if(!instalarEv) return;instalarEv.prompt();await instalarEv.userChoice.catch(()=>{});instalarEv=null;$('#instalarbtn').classList.add('oculto');};
 const alertaOn=()=>{try{return localStorage.getItem('alertaPedidos')!=='0';}catch(e){return true;}};
-function alertaRotulo(){const on=alertaOn(),b=$('#alertabtn');b.textContent=on?'🔔 Alerta ligado':'🔕 Alerta desligado';b.setAttribute('aria-pressed',on?'true':'false');}
+function alertaRotulo(){const on=alertaOn(),b=$('#alertabtn');b.textContent=on?'Alerta ligado':'Alerta desligado';b.setAttribute('aria-pressed',on?'true':'false');}
 function audioLiberar(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}}
 addEventListener('pointerdown',audioLiberar,{once:true});
 $('#alertabtn').onclick=()=>{
@@ -823,7 +871,7 @@ async function staffLista(){
   if(p.error){$('#sflista').innerHTML='<p class="vazio">Erro ao carregar os pedidos.</p>';return;}
   sfPed=p.data||[];sfFunc=f.data||[];
   $('#sflista').innerHTML=sfPed.length?sfPed.map(x=>`<div class="card" data-id="${x.o_id}">
-    <b>${esc(new Date(x.o_data).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Porto_Velho'}))}</b> · ${esc(x.o_nome)}${x.o_leva_traz?' · 🚗 leva e traz':''}<br>
+    <b>${esc(new Date(x.o_data).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Porto_Velho'}))}</b> · ${esc(x.o_nome)}${x.o_leva_traz?' · leva e traz':''}<br>
     ${esc(x.o_veiculo)} <small>· ${esc(x.o_servico||'')}</small>${x.o_obs?`<br><small>${esc(x.o_obs)}</small>`:''}${x.o_leva_traz?`<br><small>${esc(x.o_endereco||'')} <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.o_endereco||'')}" target="_blank" rel="noopener">Mapa</a></small>`:''}
     <div class="row" style="margin-top:.5rem"><select class="sst" aria-label="Situação">${STATUS.map(s=>`<option ${s===x.o_status?'selected':''}>${s}</option>`).join('')}</select>
     <select class="sfn" aria-label="Quem lavou"><option value="">Quem lavou?</option>${sfFunc.map(f=>`<option value="${f.o_id}" ${f.o_id===x.o_funcionario_id?'selected':''}>${esc(f.o_nome)}</option>`).join('')}</select>
@@ -1491,15 +1539,16 @@ function picoHtml(data,dias){
   const totH=Array.from({length:24},(_,h)=>m.reduce((t,r)=>t+r[h],0));
   const mx=Math.max(...m.flat());
   const W=360,L=34,T=18,cw=(W-L-4)/nc,ch=24,H=T+7*ch+4;
-  const mix=t=>{const a=[230,240,242],b=[11,58,74];return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';};
+  const DK=document.documentElement.dataset.ativo==='escuro';
+  const mix=t=>{const a=DK?[27,45,71]:[236,240,247],b=DK?[212,172,85]:[15,39,64];return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';};
   let g='';
-  for(let h=h0;h<=h1;h++) g+=`<text x="${(L+(h-h0)*cw+cw/2).toFixed(1)}" y="${T-6}" text-anchor="middle" font-size="9" fill="#10252d">${h}h</text>`;
+  for(let h=h0;h<=h1;h++) g+=`<text x="${(L+(h-h0)*cw+cw/2).toFixed(1)}" y="${T-6}" text-anchor="middle" font-size="9" style="fill:var(--tinta)">${h}h</text>`;
   for(let d=0;d<7;d++){
-    g+=`<text x="${L-5}" y="${T+d*ch+ch/2+3}" text-anchor="end" font-size="9" fill="#10252d">${DIAS_SEM[d]}</text>`;
+    g+=`<text x="${L-5}" y="${T+d*ch+ch/2+3}" text-anchor="end" font-size="9" style="fill:var(--tinta)">${DIAS_SEM[d]}</text>`;
     for(let h=h0;h<=h1;h++){
       const v=m[d][h],t=v/mx,x=L+(h-h0)*cw;
-      g+=`<rect x="${x.toFixed(1)}" y="${T+d*ch}" width="${(cw-1.5).toFixed(1)}" height="${ch-1.5}" rx="3" fill="${v?mix(.12+.88*t):'#f3f8f9'}"><title>${DIAS_LONGO[d]}, ${h}h: ${v} ${v===1?'pedido':'pedidos'}</title></rect>`;
-      if(v&&nc<=13) g+=`<text x="${(x+(cw-1.5)/2).toFixed(1)}" y="${T+d*ch+ch/2+3}" text-anchor="middle" font-size="9" fill="${t>.5?'#fff':'#10252d'}">${v}</text>`;
+      g+=`<rect x="${x.toFixed(1)}" y="${T+d*ch}" width="${(cw-1.5).toFixed(1)}" height="${ch-1.5}" rx="3" ${v?'fill="'+mix(.12+.88*t)+'"':'style="fill:var(--espuma)"'}><title>${DIAS_LONGO[d]}, ${h}h: ${v} ${v===1?'pedido':'pedidos'}</title></rect>`;
+      if(v&&nc<=13) g+=`<text x="${(x+(cw-1.5)/2).toFixed(1)}" y="${T+d*ch+ch/2+3}" text-anchor="middle" font-size="9" fill="${DK?(t>.5?'#111c2b':'#e8edf5'):(t>.5?'#fff':'#111c2b')}">${v}</text>`;
     }
   }
   const dMax=media.indexOf(Math.max(...media)),hMax=totH.indexOf(Math.max(...totH));
@@ -1555,18 +1604,18 @@ function graficosFin(a,m,hoje,gc,gp,ant){
   const W=360,H=180,L=44,R=6,T=10,B=22,pw=W-L-R,ph=H-T-B;
   const mx=maxBonito(Math.max(...C.v));
   const bw=pw/nd,y=v=>T+ph-(v/mx)*ph;
-  let g1=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#cfdfe3" stroke-width="1"/><text x="${L-4}" y="${y(mx*f)+3}" text-anchor="end" font-size="9" fill="#10252d">${f===0?'0':brlC(mx*f)}</text>`).join('');
-  g1+=C.v.map((v,i)=>v>0?`<rect x="${(L+i*bw+bw*.15).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(T+ph-y(v)).toFixed(1)}" fill="#0b3a4a" rx="1"><title>${dd(i)}: ${brl(v)} · ${C.q[i]} ${C.q[i]===1?'pedido':'pedidos'}</title></rect>`:'').join('');
-  g1+=[1,5,10,15,20,25,nd].filter((d,i,ar)=>ar.indexOf(d)===i&&(d===nd||nd-d>=2)).map(d=>`<text x="${(L+(d-1)*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" fill="#10252d">${d}</text>`).join('');
+  let g1=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${y(mx*f)}" y2="${y(mx*f)}" style="stroke:var(--linha)" stroke-width="1"/><text x="${L-4}" y="${y(mx*f)+3}" text-anchor="end" font-size="9" style="fill:var(--tinta)">${f===0?'0':brlC(mx*f)}</text>`).join('');
+  g1+=C.v.map((v,i)=>v>0?`<rect x="${(L+i*bw+bw*.15).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(T+ph-y(v)).toFixed(1)}" style="fill:var(--marca)" rx="1"><title>${dd(i)}: ${brl(v)} · ${C.q[i]} ${C.q[i]===1?'pedido':'pedidos'}</title></rect>`:'').join('');
+  g1+=[1,5,10,15,20,25,nd].filter((d,i,ar)=>ar.indexOf(d)===i&&(d===nd||nd-d>=2)).map(d=>`<text x="${(L+(d-1)*bw+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" style="fill:var(--tinta)">${d}</text>`).join('');
   const melhor=C.v.reduce((b,v,i)=>v>C.v[b]?i:b,0),dias=C.v.filter(v=>v>0).length;
   /* linhas: acumulado do mês vs mês anterior */
   const acum=(arr,n)=>{let t=0;return arr.slice(0,n).map(v=>(t+=v));};
   const AC=acum(C.v,lim),AP=acum(P.v,nda),nx=Math.max(nd,nda);
   const mx2=maxBonito(Math.max(AC[AC.length-1]||0,AP[AP.length-1]||0)),x2=i=>L+(i/(nx-1))*pw,y2=v=>T+ph-(v/mx2)*ph;
   const pts=arr=>arr.map((v,i)=>x2(i).toFixed(1)+','+y2(v).toFixed(1)).join(' ');
-  let g2=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${y2(mx2*f)}" y2="${y2(mx2*f)}" stroke="#cfdfe3" stroke-width="1"/><text x="${L-4}" y="${y2(mx2*f)+3}" text-anchor="end" font-size="9" fill="#10252d">${f===0?'0':brlC(mx2*f)}</text>`).join('');
-  g2+=`<polyline points="${pts(AP)}" fill="none" stroke="#8aa6ae" stroke-width="2" stroke-dasharray="4 3"/>`+(AC.length?`<polyline points="${pts(AC)}" fill="none" stroke="#0b3a4a" stroke-width="2.5"/>`:'');
-  g2+=[1,5,10,15,20,25,nx].filter((d,i,ar)=>ar.indexOf(d)===i&&(d===nx||nx-d>=2)).map(d=>`<text x="${x2(d-1).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" fill="#10252d">${d}</text>`).join('');
+  let g2=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${y2(mx2*f)}" y2="${y2(mx2*f)}" style="stroke:var(--linha)" stroke-width="1"/><text x="${L-4}" y="${y2(mx2*f)+3}" text-anchor="end" font-size="9" style="fill:var(--tinta)">${f===0?'0':brlC(mx2*f)}</text>`).join('');
+  g2+=`<polyline points="${pts(AP)}" fill="none" style="stroke:var(--suave)" stroke-width="2" stroke-dasharray="4 3"/>`+(AC.length?`<polyline points="${pts(AC)}" fill="none" style="stroke:var(--marca)" stroke-width="2.5"/>`:'');
+  g2+=[1,5,10,15,20,25,nx].filter((d,i,ar)=>ar.indexOf(d)===i&&(d===nx||nx-d>=2)).map(d=>`<text x="${x2(d-1).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" style="fill:var(--tinta)">${d}</text>`).join('');
   /* variação */
   const dif=prevSame>0?(totC-prevSame)/prevSame*100:null;
   const varTxt=dif===null?'<small>Sem faturamento no mês anterior para comparar.</small>':`<b style="color:var(${dif<0?'--erro':'--ok'})">${dif>=0?'+':'−'}${Math.abs(dif).toFixed(1).replace('.',',')}%</b> <small>${dif>=0?'acima':'abaixo'} do mesmo período de ${nomeAnt}</small>`;
@@ -1577,7 +1626,7 @@ function graficosFin(a,m,hoje,gc,gp,ant){
     <div class="row"><div><small>${mesAtual?'Este mês, até o dia '+lim:'Este mês'}</small><br><b>${brl(totC)}</b></div><div><small>${esc(nomeAnt)}${mesAtual?', mesmo período':''}</small><br><b>${brl(prevSame)}</b></div></div>
     <p style="margin:.5rem 0">${varTxt}</p>
     <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gráfico de linhas do faturamento acumulado: este mês comparado com ${esc(nomeAnt)}." style="display:block">${g2}</svg>
-    <small><span style="color:#0b3a4a">━</span> Este mês (acumulado) &nbsp; <span style="color:#8aa6ae">╍</span> ${esc(nomeAnt)} (acumulado: ${brl(totP)} no mês todo)</small></div>`;
+    <small><span style="color:var(--marca)">━</span> Este mês (acumulado) &nbsp; <span style="color:var(--suave)">╍</span> ${esc(nomeAnt)} (acumulado: ${brl(totP)} no mês todo)</small></div>`;
 }
 async function faturamento(){
   const hoje=new Date().toLocaleDateString('en-CA',{timeZone:'America/Porto_Velho'});
