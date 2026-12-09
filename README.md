@@ -177,7 +177,9 @@ O controle no navegador complementa as proteções do servidor, mas não as subs
 
 O site utiliza Cloudflare Pages para hospedagem.
 
-**Endereço atual do site:** https://estetica-bs7.pages.dev
+**Endereço atual do site:** https://estetica-deivid.pages.dev
+
+O projeto Cloudflare Pages principal chama-se `estetica-deivid` e publica a branch `main`. O endereço anterior, https://estetica-bs7.pages.dev, foi mantido no projeto `estetica` como alternativa durante a migração.
 
 O projeto Cloudflare Pages atual chama-se `estetica` e publica a branch `main`. O endereço anterior, https://lava-jato-68y.pages.dev, foi mantido temporariamente no projeto `estetica-antigo` para permitir conferência e retorno seguro durante a migração.
 
