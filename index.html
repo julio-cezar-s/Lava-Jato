@@ -37,10 +37,13 @@ h2,#avform h3{font-size:1.25rem;margin:2rem 0 .75rem}
 .sv .preco{font-size:1.1rem}
 .sv small{display:block;margin-top:.15rem}
 #menu{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linha);box-shadow:0 2px 8px rgba(11,58,74,.08)}
-#menu .mi{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:.75rem;padding:.4rem 1.25rem}
-#mbtn{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;background:var(--agua);color:#fff;border-radius:8px}
+#menu .mi{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:.6rem;padding:.4rem 1rem}
+#mvolta{display:flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .9rem;background:#fff;color:var(--agua);border:1.5px solid var(--agua);border-radius:8px;font-weight:800;white-space:nowrap}
+#mvolta:hover{background:var(--espuma)}
+#mvolta.oculto{display:none}
+#mbtn{margin-left:auto;display:flex;align-items:center;gap:.55rem;min-height:44px;padding:0 1rem;background:var(--agua);color:#fff;border-radius:8px}
 #mbtn .bar{display:block;width:18px;height:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
-#mtit{font-weight:800;color:var(--agua)}
+#mtit{font-weight:800;color:var(--agua);font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mlista{max-width:640px;margin:0 auto;padding:0 1.25rem .75rem;display:grid;gap:.25rem}
 #mlista.oculto{display:none}
 #mlista a{display:flex;align-items:center;min-height:48px;padding:0 .9rem;border-radius:8px;color:var(--tinta);font-weight:600;text-decoration:none}
@@ -105,7 +108,7 @@ const INSTAGRAM = "";  // opcional: link completo do perfil, ex.: https://instag
 <div id="aviso" class="aviso oculto" role="alert"></div>
 <div id="recado" class="aviso oculto" role="status"></div>
 <header id="topo" data-secao="inicio"><h1 id="titulo">Estética</h1><p>Escolha o serviço, o horário e a gente confirma pelo WhatsApp.</p><p>Atendemos em <span style="white-space:nowrap">Cacoal–RO</span>.</p></header>
-<nav id="menu" aria-label="Navegação principal"><div class="mi"><button type="button" id="mbtn" aria-expanded="false" aria-controls="mlista"><span class="bar" aria-hidden="true"></span><span>Menu</span></button><span id="mtit" aria-live="polite">Início</span></div><div id="mlista" class="oculto"><a href="#topo" data-v="inicio">Início</a><a href="#sec-pedido" data-v="pedido">Fazer um pedido</a><a href="#sec-servicos" data-v="servicos">Serviços e valores</a><a href="#sec-aval" data-v="aval">Avaliações</a><a href="#sec-acomp" data-v="acomp">Acompanhar pedido</a><a href="#sec-contato" data-v="contato">Contato</a></div></nav>
+<nav id="menu" aria-label="Navegação principal"><div class="mi"><button type="button" id="mvolta" class="oculto" aria-label="Voltar para a tela inicial"><span aria-hidden="true">←</span> Início</button><span id="mtit" aria-live="polite">Início</span><button type="button" id="mbtn" aria-expanded="false" aria-controls="mlista"><span class="bar" aria-hidden="true"></span><span>Menu</span></button></div><div id="mlista" class="oculto"><a href="#topo" data-v="inicio">Início</a><a href="#sec-pedido" data-v="pedido">Fazer um pedido</a><a href="#sec-servicos" data-v="servicos">Serviços e valores</a><a href="#sec-aval" data-v="aval">Avaliações</a><a href="#sec-acomp" data-v="acomp">Acompanhar pedido</a><a href="#sec-contato" data-v="contato">Contato</a></div></nav>
 <main>
 <!-- CLIENTE -->
 <section id="cliente">
@@ -256,7 +259,7 @@ async function carregarCliente(){
 (function(){
   const menu=$('#menu'),btn=$('#mbtn'),lista=$('#mlista'),tit=$('#mtit'),main=document.querySelector('main');
   const links=[...lista.querySelectorAll('a')];
-  const nomes={inicio:'Início',pedido:'Fazer um pedido',servicos:'Serviços e valores',aval:'Avaliações',acomp:'Acompanhar pedido',contato:'Contato'};
+  const nomes={inicio:'Início',pedido:'Fazer pedido',servicos:'Serviços',aval:'Avaliações',acomp:'Acompanhar',contato:'Contato'};
   const telas={inicio:$('#home'),pedido:$('#sec-pedido').parentElement,servicos:$('#sec-servicos').parentElement,aval:$('#sec-aval').parentElement,acomp:$('#sec-acomp').parentElement,contato:$('#rodape')};
   let atual='inicio';
   const adm=()=>location.hash==='#admin';
@@ -266,6 +269,7 @@ async function carregarCliente(){
     main.classList.toggle('fora',atual==='contato'&&!adm());
     links.forEach(l=>l.dataset.v===atual?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current'));
     tit.textContent=nomes[atual];
+    $('#mvolta').classList.toggle('oculto',atual==='inicio');
   }
   function ir(v,hist){
     if(!telas[v]) v='inicio';
@@ -274,6 +278,7 @@ async function carregarCliente(){
     scrollTo({top:0,behavior:'auto'});
   }
   window.irPara=ir;
+  $('#mvolta').addEventListener('click',()=>ir('inicio'));
   btn.addEventListener('click',()=>{const abrir=lista.classList.contains('oculto');lista.classList.toggle('oculto',!abrir);btn.setAttribute('aria-expanded',String(abrir));});
   lista.addEventListener('click',e=>{const a=e.target.closest('a');if(!a) return;e.preventDefault();ir(a.dataset.v);});
   $('#home').addEventListener('click',e=>{const c=e.target.closest('[data-ir]');if(c) ir(c.dataset.ir);});
